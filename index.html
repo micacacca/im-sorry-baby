@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #3a0f2c, #7b1e4b, #c63c6c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: 40px 30px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      animation: fadeIn 1.5s ease;
+    }
+    .heart {
+      font-size: 64px;
+      margin-bottom: 20px;
+      animation: pulse 1.8s infinite;
+    }
+    p {
+      line-height: 1.7;
+      font-size: 16px;
+      margin-bottom: 18px;
+      color: #fff;
+    }
+    button {
+      margin-top: 20px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff4f8b, #ff6fae);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(255, 79, 139, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(255, 79, 139, 0.6);
+    }
+    #message {
+      display: none;
+      margin-top: 24px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffe0ec;
+      animation: fadeIn 1s ease forwards;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    #player {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="heart">❤️</div>
+
+    <p>
+      Irfan, I want to sincerely apologize for the things I said and did that hurt you.
+      It was never my intention to make you feel unappreciated or upset.
+    </p>
+
+    <p>
+      You mean so much to me, and I hate knowing that I caused you pain.
+      I am learning, reflecting, and trying to be better — for you and for us.
+    </p>
+
+    <p>
+      Please know that my feelings for you are real, and I truly hope you can forgive me.
+      I miss your smile, your voice, and the comfort we bring to each other.
+    </p>
+
+    <button onclick="playAndShow()">Will you forgive me?</button>
+
+    <p id="message">
+      Thank you for giving us another chance 💕
+    </p>
+  </div>
+
+  <!-- YouTube Player -->
+  <div id="player"></div>
+
+  <script>
+    var tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.body.appendChild(tag);
+
+    var player;
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('player', {
+        height: '0',
+        width: '0',
+        videoId: 'xsQxSsJHzgA',  // Gracie Abrams – I Love You, I'm Sorry
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          modestbranding: 1,
+          loop: 0,
+        }
+      });
+    }
+
+    function playAndShow() {
+      player.playVideo();
+      document.getElementById("message").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
